@@ -1,0 +1,24 @@
+@startuml
+!include _style.iuml
+package "TextScan.exe" {
+  [UI\n(Windows Forms)] as UI
+  [Services\n(логіка обробки)] as SV
+  [Data\n(репозиторії)] as DA
+  [Models] as MO
+}
+component "Microsoft.Data.Sqlite" as SQ
+component "tesseract.exe" as TE
+database "textscan.db" as DB
+folder "tessdata\n(ukr, eng, rus)" as TD
+component "TextScan.Tests" as TS
+UI ..> SV
+UI ..> MO
+SV ..> DA
+SV ..> MO
+DA ..> MO
+DA ..> SQ
+SQ ..> DB
+SV ..> TE : процес, TSV
+TE ..> TD
+TS ..> SV
+@enduml

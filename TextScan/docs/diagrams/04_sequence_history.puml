@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 12
+autonumber
+hide footbox
+actor "Користувач" as U
+boundary "MainForm" as F
+boundary "HistoryForm" as H
+control "DocumentService" as S
+entity "DocumentRepository" as R
+database "SQLite" as DB
+U -> F : Ctrl+J
+F -> F : ConfirmDiscard()
+F -> H : ShowDialog()
+H -> S : History()
+S -> R : Find(search)
+R -> DB : SELECT
+DB --> R : рядки
+R --> H : список
+U -> H : Enter
+H --> F : SelectedId
+F -> S : Open(id)
+S -> R : GetById(id)
+R -> DB : SELECT
+R --> F : DocumentRecord
+F --> U : результат
+@enduml

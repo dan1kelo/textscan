@@ -1,0 +1,12 @@
+@startuml
+!include _style.iuml
+package "UI" <<рівень інтерфейсу>> 
+package "Services" <<рівень управління>>
+package "Data" <<рівень даних>>
+package "Models" <<сутності>>
+UI ..> Services
+Services ..> Data
+UI ..> Models
+Services ..> Models
+Data ..> Models
+@enduml

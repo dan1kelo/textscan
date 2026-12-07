@@ -1,0 +1,22 @@
+@startuml
+!include _style.iuml
+node "Робоча станція користувача\n(Windows 10/11, .NET 8 Desktop Runtime)" as PC {
+  artifact "TextScan.exe" as APP
+  artifact "Microsoft.Data.Sqlite.dll" as LIB
+  node "Tesseract OCR 5" as TES {
+    artifact "tesseract.exe" as EXE
+    artifact "ukr.traineddata\neng.traineddata" as LNG
+  }
+  folder "%LOCALAPPDATA%\\TextScan" as DATA {
+    database "textscan.db" as DB
+    artifact "errors.log" as LOG
+  }
+}
+node "Сканер / камера" as SC
+SC --> APP : файли зображень
+APP --> LIB
+LIB --> DB
+APP --> EXE : запуск процесу
+EXE --> LNG
+APP --> LOG
+@enduml

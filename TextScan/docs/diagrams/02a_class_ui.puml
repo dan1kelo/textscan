@@ -1,0 +1,44 @@
+@startuml
+!include _style.iuml
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 12
+hide empty members
+package "UI" {
+  class MainForm <<boundary>> {
+    - _image : Bitmap
+    - _document : DocumentRecord
+    - _dirty : bool
+    - _busy : bool
+    - RecognizeAsync()
+    - CleanAndAnalyze()
+    - SaveToHistory()
+    - ShowHistory()
+  }
+  class HistoryForm <<boundary>> {
+    + SelectedId : long
+    - LoadList()
+    - DeleteSelected()
+  }
+  class SettingsForm <<boundary>> {
+    - TestEngine()
+    - Accept()
+  }
+  class FindReplaceForm <<boundary>> {
+    - FindNext()
+    - ReplaceAll()
+  }
+  class HelpForm <<boundary>>
+  class Dialogs <<utility>> {
+    + Confirm(owner, text) : bool
+    + AskSave(owner, text)
+  }
+}
+class DocumentService <<control>>
+MainForm --> DocumentService
+HistoryForm --> DocumentService
+MainForm ..> HistoryForm
+MainForm ..> SettingsForm
+MainForm ..> FindReplaceForm
+MainForm ..> HelpForm
+MainForm ..> Dialogs
+@enduml

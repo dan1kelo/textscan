@@ -1,0 +1,40 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 13
+autonumber
+hide footbox
+actor "Користувач" as U
+boundary "MainForm" as F
+control "DocumentService" as S
+control "ImagePreprocessor" as P
+control "TesseractOcrEngine" as O
+control "TextPostProcessor" as T
+control "EntityExtractor" as E
+entity "DocumentRepository" as R
+U -> F : F5
+F -> F : ReadOptions()
+F -> S : Recognize()
+activate S
+S -> P : Process()
+P --> S : bitmap
+S -> S : тимчасовий PNG
+S -> O : Recognize()
+activate O
+O -> O : tesseract.exe
+O -> O : ParseTsv()
+O --> S : OcrResult
+deactivate O
+S -> T : Process()
+T --> S : текст
+S -> E : Extract()
+E --> S : дані
+S --> F : DocumentRecord
+deactivate S
+F -> F : ShowDocument()
+alt автозбереження
+  F -> S : Save()
+  S -> R : Add()
+  R --> S : Id
+end
+F --> U : результат
+@enduml

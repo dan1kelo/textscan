@@ -1,0 +1,55 @@
+@startuml
+!include _style.iuml
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 11
+hide empty members
+package "Models" {
+  class DocumentRecord <<entity>> {
+    + Id : long
+    + FileName : string
+    + Language : string
+    + CreatedAt : DateTime
+    + RawText : string
+    + ProcessedText : string
+    + AverageConfidence : double
+    + WordCount : int
+    + Entities : List<ExtractedEntity>
+  }
+  class ExtractedEntity <<entity>> {
+    + Type : EntityType
+    + Value : string
+    + Position : int
+    + IsValid : bool
+  }
+  enum EntityType {
+    Date, Email, Phone,
+    Amount, Url, Iban, Edrpou
+  }
+}
+package "Data" {
+  interface IDocumentRepository <<interface>> {
+    + Add(doc) : long
+    + UpdateText(id, text, entities)
+    + GetById(id) : DocumentRecord
+    + Find(search) : List
+    + Delete(id)
+  }
+  class DocumentRepository <<entity>>
+  class SettingsRepository <<entity>>
+  interface IConnectionFactory <<interface>> {
+    + Open() : DbConnection
+  }
+  class SqliteConnectionFactory
+  class DatabaseInitializer {
+    + EnsureCreated()
+  }
+}
+DocumentRecord "1" *-- "0..*" ExtractedEntity
+ExtractedEntity --> EntityType
+IDocumentRepository <|.. DocumentRepository
+DocumentRepository ..> DocumentRecord
+DocumentRepository --> IConnectionFactory
+SettingsRepository --> IConnectionFactory
+DatabaseInitializer --> IConnectionFactory
+IConnectionFactory <|.. SqliteConnectionFactory
+@enduml

@@ -1,0 +1,5 @@
+C:\Users\valya\Desktop\TextScan\TextScan\obj\Debug\net8.0-windows\TextScan.csproj.AssemblyReference.cache
+C:\Users\valya\Desktop\TextScan\TextScan\obj\Debug\net8.0-windows\TextScan.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\valya\Desktop\TextScan\TextScan\obj\Debug\net8.0-windows\TextScan.AssemblyInfoInputs.cache
+C:\Users\valya\Desktop\TextScan\TextScan\obj\Debug\net8.0-windows\TextScan.AssemblyInfo.cs
+C:\Users\valya\Desktop\TextScan\TextScan\obj\Debug\net8.0-windows\TextScan.csproj.CoreCompileInputs.cache

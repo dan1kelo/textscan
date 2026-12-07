@@ -1,0 +1,45 @@
+@startuml
+!include _style.iuml
+left to right direction
+actor "Користувач" as U
+actor "OCR-рушій\nTesseract" as T <<система>>
+rectangle "ТекстСкан" {
+  usecase "Відкрити зображення\nдокумента" as UC1
+  usecase "Налаштувати параметри\nобробки" as UC2
+  usecase "Переглянути оброблене\nзображення" as UC3
+  usecase "Розпізнати текст" as UC4
+  usecase "Виконати попередню\nобробку зображення" as UC4a
+  usecase "Виконати OCR" as UC4b
+  usecase "Очистити текст" as UC4c
+  usecase "Знайти структуровані\nдані" as UC4d
+  usecase "Редагувати текст" as UC5
+  usecase "Знайти і замінити" as UC5a
+  usecase "Зберегти в історії" as UC6
+  usecase "Переглянути історію" as UC7
+  usecase "Відкрити документ\nз історії" as UC7a
+  usecase "Видалити документ" as UC7b
+  usecase "Експортувати результат" as UC8
+  usecase "Налаштувати програму" as UC9
+  usecase "Переглянути довідку" as UC10
+}
+U --> UC1
+U --> UC2
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+U --> UC10
+UC2 <.. UC3 : <<extend>>
+UC4 ..> UC4a : <<include>>
+UC4 ..> UC4b : <<include>>
+UC4 ..> UC4c : <<include>>
+UC4 ..> UC4d : <<include>>
+UC5 <.. UC5a : <<extend>>
+UC5 ..> UC4d : <<include>>
+UC7 <.. UC7a : <<extend>>
+UC7 <.. UC7b : <<extend>>
+UC4b --> T
+UC9 --> T
+@enduml

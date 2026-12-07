@@ -1,0 +1,42 @@
+@startuml
+!include _style.iuml
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 12
+hide empty members
+package "Services" {
+  class DocumentService <<control>> {
+    + Recognize(...) : DocumentRecord
+    + Reanalyze(doc, text)
+    + Save(doc)
+    + Open(id) / Delete(id)
+  }
+  interface IOcrEngine <<interface>> {
+    + Recognize(path, lang, psm)
+    + IsAvailable(out version)
+  }
+  class TesseractOcrEngine <<control>> {
+    + ParseTsv(tsv) : OcrResult
+  }
+  class ImagePreprocessor <<control>> {
+    + Process(bitmap, options)
+    + OtsuThreshold(gray) : int
+  }
+  class TextPostProcessor <<control>> {
+    + Process(text, options)
+    + JoinBrokenLines(text)
+    + FixMixedAlphabet(text)
+  }
+  class EntityExtractor <<control>> {
+    + Extract(text) : List
+    + IsValidIban(s) : bool
+    + IsValidEdrpou(s) : bool
+  }
+}
+interface IDocumentRepository <<interface>>
+DocumentService --> IOcrEngine
+DocumentService --> ImagePreprocessor
+DocumentService --> TextPostProcessor
+DocumentService --> EntityExtractor
+DocumentService --> IDocumentRepository
+IOcrEngine <|.. TesseractOcrEngine
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+!include _style.iuml
+state "Порожньо" as Empty
+state "Зображення відкрите" as Img
+state "Розпізнавання" as Rec : фонова обробка,\nінтерфейс заблоковано
+state "Результат не збережено" as Dirty
+state "Результат збережено" as Saved
+[*] --> Empty
+Empty --> Img : відкрити файл
+Img --> Img : повернути /\nзмінити параметри
+Img --> Rec : F5
+Rec --> Img : помилка OCR
+Rec --> Dirty : текст отримано
+Dirty --> Dirty : очистити (F6)
+Dirty --> Saved : зберегти в історії
+Saved --> Dirty : редагування тексту
+Saved --> Img : відкрити інший файл
+Dirty --> Img : відкрити інший файл\n[підтвердження]
+Saved --> [*] : закрити програму
+Dirty --> [*] : закрити\n[підтвердження]
+@enduml

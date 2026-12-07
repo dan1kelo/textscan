@@ -1,0 +1,25 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TextScan", "TextScan\TextScan.csproj", "{6F1D2C4A-8B3E-4F7A-9C21-3D5E7B8A1F42}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TextScan.Tests", "TextScan.Tests\TextScan.Tests.csproj", "{A3C7E91B-5D24-4E6F-8B19-7F2D4C6E0A13}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6F1D2C4A-8B3E-4F7A-9C21-3D5E7B8A1F42}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F1D2C4A-8B3E-4F7A-9C21-3D5E7B8A1F42}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F1D2C4A-8B3E-4F7A-9C21-3D5E7B8A1F42}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F1D2C4A-8B3E-4F7A-9C21-3D5E7B8A1F42}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A3C7E91B-5D24-4E6F-8B19-7F2D4C6E0A13}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3C7E91B-5D24-4E6F-8B19-7F2D4C6E0A13}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3C7E91B-5D24-4E6F-8B19-7F2D4C6E0A13}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3C7E91B-5D24-4E6F-8B19-7F2D4C6E0A13}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

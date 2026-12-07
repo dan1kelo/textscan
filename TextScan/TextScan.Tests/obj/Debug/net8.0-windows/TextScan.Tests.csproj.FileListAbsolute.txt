@@ -1,0 +1,6 @@
+C:\Users\valya\Desktop\TextScan\TextScan.Tests\bin\Debug\net8.0-windows\.msCoverageSourceRootsMapping_TextScan.Tests
+C:\Users\valya\Desktop\TextScan\TextScan.Tests\obj\Debug\net8.0-windows\TextScan.Tests.csproj.AssemblyReference.cache
+C:\Users\valya\Desktop\TextScan\TextScan.Tests\obj\Debug\net8.0-windows\TextScan.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\valya\Desktop\TextScan\TextScan.Tests\obj\Debug\net8.0-windows\TextScan.Tests.AssemblyInfoInputs.cache
+C:\Users\valya\Desktop\TextScan\TextScan.Tests\obj\Debug\net8.0-windows\TextScan.Tests.AssemblyInfo.cs
+C:\Users\valya\Desktop\TextScan\TextScan.Tests\obj\Debug\net8.0-windows\TextScan.Tests.csproj.CoreCompileInputs.cache

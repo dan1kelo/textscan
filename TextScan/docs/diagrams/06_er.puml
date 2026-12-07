@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+hide circle
+skinparam linetype ortho
+entity "Documents" as D {
+  * Id : INTEGER <<PK>>
+  --
+  * FileName : TEXT
+  SourcePath : TEXT
+  * Language : TEXT
+  * CreatedAt : TEXT
+  * RawText : TEXT
+  * ProcessedText : TEXT
+  * AverageConfidence : REAL
+  * WordCount : INTEGER
+  * ProcessingMs : INTEGER
+}
+entity "Entities" as E {
+  * Id : INTEGER <<PK>>
+  --
+  * DocumentId : INTEGER <<FK>>
+  * Type : INTEGER
+  * Value : TEXT
+  * Position : INTEGER
+  * IsValid : INTEGER
+}
+entity "Settings" as S {
+  * Key : TEXT <<PK>>
+  --
+  Value : TEXT
+}
+D ||--o{ E : містить
+@enduml

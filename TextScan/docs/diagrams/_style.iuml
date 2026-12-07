@@ -1,0 +1,7 @@
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam backgroundColor white
+skinparam dpi 150
+skinparam roundCorner 6
